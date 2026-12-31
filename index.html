@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Little Gifts for Nandani</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff8e8;
+  background:
+    radial-gradient(circle at top, #263b65 0%, transparent 45%),
+    linear-gradient(145deg, #050d20, #101d38, #071020);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+.sparkle {
+  position: fixed;
+  color: #f5d58a;
+  animation: twinkle 3s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding: 30px 22px;
+  border: 1px solid rgba(226,190,112,.6);
+  border-radius: 25px;
+  background: rgba(8,18,39,.88);
+  box-shadow: 0 0 35px rgba(219,174,91,.16);
+}
+
+.small-title {
+  color: #e8c77e;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #f5d58a;
+  font-size: clamp(28px, 8vw, 39px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #d9dce8;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.gift {
+  font-size: 100px;
+  margin: 25px 0;
+  display: inline-block;
+  filter: drop-shadow(0 0 18px rgba(242,195,102,.5));
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-13px) rotate(4deg); }
+}
+
+button {
+  border: 1px solid #f2d18b;
+  background: linear-gradient(135deg,#f7dfaa,#c99b4d);
+  color: #101b32;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 13px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 8px 4px;
+  box-shadow: 0 4px 16px rgba(215,174,96,.2);
+  transition: .25s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: transparent;
+  color: #f5d58a;
+}
+
+#surprise, #ending {
+  display: none;
+}
+
+.message-card {
+  margin: 24px 0;
+  padding: 28px 18px;
+  border: 1px solid rgba(233,199,128,.65);
+  border-radius: 18px;
+  background: linear-gradient(145deg,rgba(36,54,88,.8),rgba(13,24,48,.9));
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.number {
+  color: #e6c477;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 21px;
+  line-height: 1.6;
+  color: #fff4d9;
+}
+
+.counter {
+  color: #e6c477;
+  font-size: 13px;
+  margin: 12px;
+}
+
+.progress {
+  width: 100%;
+  height: 5px;
+  background: #26334d;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  width: 1%;
+  height: 100%;
+  background: linear-gradient(90deg,#c89b4c,#ffe4a3);
+  transition: width .3s;
+}
+
+.signature {
+  color: #e7c982;
+  font-size: 15px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.footer {
+  color: #aeb9cf;
+  font-size: 11px;
+  margin-top: 24px;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="sparkles"></div>
+
+<div class="container">
+
+  <!-- WELCOME SCREEN -->
+  <section id="welcome">
+    <div class="small-title">A Special New Year Surprise</div>
+
+    <h1>100 Little Gifts<br>For Nandani</h1>
+
+    <p class="subtitle">
+      One beautiful friendship.<br>
+      One hundred little surprises.<br>
+      A whole new year of happiness!
+    </p>
+
+    <div class="gift">🎁</div>
+
+    <p class="subtitle">
+      Made specially for you, Nandani. ❤️
+    </p>
+
+    <button onclick="startSurprise()">
+      Open Your Surprise ✨
+    </button>
+
+    <div class="footer">HAPPY NEW YEAR 2027</div>
+  </section>
+
+  <!-- MESSAGE SCREEN -->
+  <section id="surprise">
+    <div class="small-title">A Little Surprise For You</div>
+
+    <h1>Dear Nandani 💛</h1>
+
+    <div class="message-card" id="messageCard">
+      <div class="number" id="number">GIFT 01 OF 100</div>
+      <div class="gift" style="font-size:55px;margin:0 0 15px;">🎁</div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <div class="counter" id="counter">1 / 100</div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <button class="secondary" id="prevBtn" onclick="previousGift()">
+      ← Previous
+    </button>
+
+    <button onclick="nextGift()" id="nextBtn">
+      Next Gift →
+    </button>
+
+    <div class="signature">
+      With lots of wishes and friendship,<br>
+      Your Friend ❤️
+    </div>
+  </section>
+
+  <!-- FINAL SCREEN -->
+  <section id="ending">
+    <div class="small-title">One Last Surprise</div>
+
+    <div class="gift">💝</div>
+
+    <h1>Happy New Year<br>2027, Nandani!</h1>
+
+    <p class="subtitle">
+      May this year bring you endless happiness,
+      beautiful opportunities, good health,
+      success and countless reasons to smile.
+    </p>
+
+    <div class="message-card">
+      <div class="message">
+        Out of all the gifts in this world,
+        a beautiful friendship is one of the
+        most precious. Thank you for being
+        a part of my journey. ❤️
+      </div>
+    </div>
+
+    <h2 style="color:#f5d58a;">Keep Smiling! ✨</h2>
+
+    <div class="signature">
+      Here's to 365 new days,<br>
+      365 new chances and countless memories!
+    </div>
+
+    <button onclick="restart()">Open Again 🎁</button>
+  </section>
+
+</div>
+
+<script>
+const gifts = [
+"May your New Year begin with happiness and endless smiles! 😊",
+"May 2027 bring you everything your heart has been wishing for. ❤️",
+"May every morning give you a new reason to smile.",
+"May your dreams become plans and your plans become achievements.",
+"Never forget how special and valuable you are.",
+"May happiness follow you wherever you go.",
+"May this year be filled with beautiful memories.",
+"Keep shining, Nandani. The world needs your sparkle! ✨",
+"May you always find strength in difficult moments.",
+"Here's to a year full of laughter, love and success! 🥂",
+"May your efforts turn into wonderful achievements.",
+"May you meet people who genuinely value you.",
+"May your confidence grow stronger every day.",
+"May every little wish find its way to you.",
+"May your life be as beautiful as your kind heart.",
+"Never stop believing in your dreams.",
+"May 2027 surprise you in the best possible ways.",
+"May you always have reasons to celebrate.",
+"Sending you a hundred smiles and a thousand wishes!",
+"May this year be your most memorable chapter.",
+"May you achieve something that makes you truly proud.",
+"May your days be peaceful and your nights restful.",
+"May every challenge teach you something valuable.",
+"May you always be surrounded by positive energy.",
+"May your smile never lose its magic.",
+"May new opportunities open beautiful doors for you.",
+"May you discover something amazing about yourself.",
+"May your hard work bring you the success you deserve.",
+"May your heart always stay hopeful.",
+"May your life be full of little magical moments.",
+"Here's a reminder: you are capable of great things.",
+"May your worries become smaller and your happiness bigger.",
+"May you always have the courage to begin again.",
+"May every setback lead you towards something better.",
+"May your friendships remain genuine and strong.",
+"May you collect memories, not regrets.",
+"May you always choose happiness and self-respect.",
+"May your future be brighter than your expectations.",
+"May your kindness return to you in beautiful ways.",
+"May your 2027 be full of wonderful surprises!",
+"May you laugh a little louder this year.",
+"May you find beauty in ordinary moments.",
+"May your goals become your proudest achievements.",
+"May you always feel appreciated and understood.",
+"May your journey be filled with exciting beginnings.",
+"May you never run out of reasons to dream.",
+"May every day bring a little progress.",
+"May you be proud of how far you have come.",
+"May your confidence shine brighter than ever.",
+"May your life be full of blessings and beautiful experiences.",
+"May you always stay true to yourself.",
+"May your success story inspire others.",
+"May you find peace even on busy days.",
+"May your happiest moments be yet to come.",
+"May every month bring something worth celebrating.",
+"May you always have someone to share your laughter with.",
+"May your heart stay brave and your mind stay focused.",
+"May your little efforts create big results.",
+"May 2027 be kind to you in every possible way.",
+"May you always remember that you matter.",
+"To more laughter, conversations and unforgettable memories!",
+"May our friendship keep collecting beautiful stories.",
+"May we always find reasons to laugh together.",
+"Thank you for being a lovely part of my life.",
+"Some friendships make life more beautiful. Ours is one of them.",
+"May distance never reduce the value of a true friendship.",
+"Here's to more silly talks and happy memories!",
+"May our friendship stay genuine through every season.",
+"Life is better with friends who make you smile.",
+"Sending a little sunshine your way today! ☀️",
+"May your favourite dreams find their way to reality.",
+"May you always be surrounded by people who support you.",
+"May your kindness make the world brighter.",
+"May your achievements exceed your expectations.",
+"May you have the courage to chase bigger dreams.",
+"May your days be filled with laughter and positivity.",
+"May you never underestimate your own potential.",
+"May every new beginning bring fresh hope.",
+"May your happiness never depend on anyone else's approval.",
+"May you always find a reason to be grateful.",
+"May your beautiful journey continue with confidence.",
+"May this year give you stories worth remembering.",
+"May you grow, glow and achieve more than ever.",
+"May every little victory make you smile.",
+"May your heart be light and your dreams be big.",
+"May you have a year full of wonderful possibilities.",
+"May your efforts be recognised and appreciated.",
+"May you always make time for the things you love.",
+"May your future be filled with exciting adventures.",
+"May you never lose your beautiful spark.",
+"May every day bring you closer to your goals.",
+"May your life be rich in happiness, not just things.",
+"May you always believe in fresh starts.",
+"May 2027 bring you beautiful surprises at every turn.",
+"May you stay strong, confident and unstoppable.",
+"May your smile brighten even the dullest days.",
+"May you create memories that make you smile for years.",
+"May your dreams be bigger than your fears.",
+"May this year be full of love, laughter and success.",
+"One hundred gifts, but only one wish: may you always be happy!",
+"Thank you for being you, Nandani. Happy New Year 2027! ❤️"
+];
+
+let current = 0;
+
+function startSurprise() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  showGift();
+}
+
+function showGift() {
+  document.getElementById("number").textContent =
+    "GIFT " + String(current + 1).padStart(2,"0") + " OF 100";
+
+  document.getElementById("message").textContent = gifts[current];
+  document.getElementById("counter").textContent =
+    (current + 1) + " / 100";
+
+  document.getElementById("progressFill").style.width =
+    ((current + 1) / 100 * 100) + "%";
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").textContent =
+    current === 99 ? "Finish Surprise 💝" : "Next Gift →";
+
+  const card = document.getElementById("messageCard");
+  card.style.animation = "none";
+  void card.offsetWidth;
+  card.style.animation = "appear .5s ease";
+}
+
+function nextGift() {
+  if (current < 99) {
+    current++;
+    showGift();
+  } else {
+    document.getElementById("surprise").style.display = "none";
+    document.getElementById("ending").style.display = "block";
+  }
+}
+
+function previousGift() {
+  if (current > 0) {
+    current--;
+    showGift();
+  }
+}
+
+function restart() {
+  current = 0;
+  document.getElementById("ending").style.display = "none";
+  document.getElementById("welcome").style.display = "block";
+}
+
+// Decorative golden sparkles
+const sparkleArea = document.getElementById("sparkles");
+
+for (let i = 0; i < 30; i++) {
+  const star = document.createElement("span");
+  star.className = "sparkle";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (8 + Math.random() * 13) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  sparkleArea.appendChild(star);
+}
+</script>
+
+</body>
+</html>
